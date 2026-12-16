@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.spanser.reacharound.client.feature.PlacementFeature;
 import com.spanser.reacharound.config.ReacharoundConfig;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -57,7 +57,7 @@ public class Overlay {
         vertexConsumer.addVertex(entry, x1, y1, z1).setColor(color);
     }
 
-    public void render(LevelRenderContext context) {
+    public void render(LevelSubmitContext context) {
         context.poseStack();
         if (!config.render3d || !PlacementFeature.canReachAround(client)) {
             return;
@@ -114,7 +114,7 @@ public class Overlay {
             submitNodeCollector.submitShapeOutline(
                     context.poseStack(),
                     shape,
-                    RenderTypes.lines(),
+                    RenderTypes.linesDepthBias(),
                     ARGB.colorFromFloat(a, r, g, b),
                     config.indicator3DThickness,
                     false
