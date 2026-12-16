@@ -45,6 +45,7 @@ public class Reacharound implements ClientModInitializer {
 
         Minecraft client = Minecraft.getInstance();
         Hud hud = new Hud(client, this.config);
+
         Overlay overlay = new Overlay(client, this.config);
 
         ClientTickEvents.END_CLIENT_TICK.register(PlacementFeature::tick);
@@ -54,7 +55,7 @@ public class Reacharound implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.CROSSHAIR,
                 Identifier.fromNamespaceAndPath("reacharound", "placement_indicator"),
-                hud::extractRenderState
+                hud
         );
 
         LevelRenderEvents.COLLECT_SUBMITS.register(overlay::render);

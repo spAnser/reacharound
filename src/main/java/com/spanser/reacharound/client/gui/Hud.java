@@ -2,20 +2,28 @@ package com.spanser.reacharound.client.gui;
 
 import com.spanser.reacharound.client.feature.PlacementFeature;
 import com.spanser.reacharound.config.ReacharoundConfig;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-public class Hud {
+public class Hud implements HudElement {
     private final Minecraft client;
     private final ReacharoundConfig config;
+    private DeltaTracker deltaTracker;
 
     public Hud(Minecraft client, ReacharoundConfig config) {
         this.client = client;
         this.config = config;
     }
 
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    @Override
+    public void update(DeltaTracker deltaTracker) {
+        this.deltaTracker = deltaTracker;
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!config.render2d || client.gui.screen() != null || !PlacementFeature.canReachAround(client)) {
             return;
         }
